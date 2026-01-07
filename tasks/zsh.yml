@@ -1,7 +1,13 @@
 ---
-- name: "OMZ | establish home directory."
+- name: "OMZ | establish home directory for standard user."
   set_fact:
     omz_user_home_dir: "{{ (ansible_system == 'Darwin') | ternary('Users', 'home') }}"
+  when: omz_user.name != "root"
+
+- name: "OMZ | establish home directory for root user."
+  set_fact:
+    omz_user_home_dir: "{{ (ansible_system == 'Darwin') | ternary('var', '/') }}"
+  when: omz_user.name == "root"
 
 - name: "OMZ | ensure zsh is installed."
   block:
